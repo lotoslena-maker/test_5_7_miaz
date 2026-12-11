@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#112443">
+  <title>Основи нейронних мереж · Тестування</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="flag" aria-hidden="true"></span>
+      <span>Вступ до глибокого навчання</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="pixel-field" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="hero-content">
+        <h1 id="title">Основи<br> нейронних мереж</h1>
+        <p>Перцептрон, функції активації та навчання мережі.</p>
+      </div>
+    </section>
+
+    <form id="quiz" class="layout" method="post" accept-charset="UTF-8">
+      <input type="hidden" name="attempt" id="attempt">
+      <aside class="progress-card" aria-labelledby="progress-heading">
+        <div class="progress-top">
+          <h2 id="progress-heading">Ваш прогрес</h2>
+          <span id="progress-count" aria-hidden="true">0 / 5</span>
+        </div>
+        <progress id="progress" max="5" value="0" aria-label="Кількість заповнених відповідей">0 з 5</progress>
+        <p>У кожному питанні оберіть одну відповідь.</p>
+        <p class="mode-note" id="mode-note" hidden></p>
+      </aside>
+
+      <div class="questions">
+        <section class="card profile" aria-labelledby="profile-heading">
+          <h2 id="profile-heading">Дані слухача</h2>
+          <div class="fields">
+            <label>Номер групи
+              <input name="group" autocomplete="off" maxlength="32" spellcheck="false" required>
+            </label>
+            <label>Прізвище
+              <input name="surname" autocomplete="family-name" maxlength="80" required>
+            </label>
+            <label>Ім’я
+              <input name="givenName" autocomplete="given-name" maxlength="80" required>
+            </label>
+            <label>По батькові
+              <input name="patronymic" maxlength="80" required>
+            </label>
+          </div>
+        </section>
+
+        <fieldset class="card question">
+          <legend><span class="number"><span class="sr-only">Питання </span>1</span><span>Що обчислює нейрон перед застосуванням функції активації?</span></legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="q1" value="A" required><span class="letter" aria-hidden="true">А</span><span>Середнє арифметичне входів</span></label>
+            <label class="option"><input type="radio" name="q1" value="B"><span class="letter" aria-hidden="true">Б</span><span>Зважену суму входів із додаванням зміщення</span></label>
+            <label class="option"><input type="radio" name="q1" value="C"><span class="letter" aria-hidden="true">В</span><span>Суму квадратів входів</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card question">
+          <legend><span class="number"><span class="sr-only">Питання </span>2</span><span>Чому дорівнює <var>z</var> за наведених значень?</span></legend>
+          <div class="equation">
+            <span><var>z</var> = <var>w</var><sub>1</sub><var>x</var><sub>1</sub> + <var>w</var><sub>2</sub><var>x</var><sub>2</sub> + <var>b</var></span>
+            <span><var>x</var><sub>1</sub> = 2, <var>x</var><sub>2</sub> = 1, <var>w</var><sub>1</sub> = 3, <var>w</var><sub>2</sub> = −2, <var>b</var> = 1</span>
+          </div>
+          <div class="options">
+            <label class="option"><input type="radio" name="q2" value="A" required><span class="letter" aria-hidden="true">А</span><span>4</span></label>
+            <label class="option"><input type="radio" name="q2" value="B"><span class="letter" aria-hidden="true">Б</span><span>7</span></label>
+            <label class="option"><input type="radio" name="q2" value="C"><span class="letter" aria-hidden="true">В</span><span>5</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card question">
+          <legend><span class="number"><span class="sr-only">Питання </span>3</span><span>Що видасть перцептрон при <span class="nowrap"><var>z</var> = −0,5</span>?</span></legend>
+          <p class="equation">Перцептрон видає 1, якщо <span class="nowrap"><var>z</var> ≥ 0</span>, і 0, якщо <span class="nowrap"><var>z</var> &lt; 0</span>.</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q3" value="A" required><span class="letter" aria-hidden="true">А</span><span>0</span></label>
+            <label class="option"><input type="radio" name="q3" value="B"><span class="letter" aria-hidden="true">Б</span><span>1</span></label>
+            <label class="option"><input type="radio" name="q3" value="C"><span class="letter" aria-hidden="true">В</span><span>−0,5</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card question">
+          <legend><span class="number"><span class="sr-only">Питання </span>4</span><span>Навіщо в прихованих шарах застосовують нелінійні функції активації?</span></legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="q4" value="A" required><span class="letter" aria-hidden="true">А</span><span>Щоб усі ваги були додатними</span></label>
+            <label class="option"><input type="radio" name="q4" value="B"><span class="letter" aria-hidden="true">Б</span><span>Щоб мережа могла описувати нелінійні залежності</span></label>
+            <label class="option"><input type="radio" name="q4" value="C"><span class="letter" aria-hidden="true">В</span><span>Щоб усі нейрони видавали однакові значення</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="card question">
+          <legend><span class="number"><span class="sr-only">Питання </span>5</span><span>Що зазвичай змінює алгоритм навчання під час зменшення функції втрат?</span></legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="q5" value="A" required><span class="letter" aria-hidden="true">А</span><span>Вхідні дані та правильні відповіді</span></label>
+            <label class="option"><input type="radio" name="q5" value="B"><span class="letter" aria-hidden="true">Б</span><span>Кількість прикладів у наборі даних</span></label>
+            <label class="option"><input type="radio" name="q5" value="C"><span class="letter" aria-hidden="true">В</span><span>Ваги та зміщення нейронів</span></label>
+          </div>
+        </fieldset>
+
+        <div class="submit-bar">
+          <button id="submit" type="submit" disabled>Надіслати відповіді <span aria-hidden="true">→</span></button>
+          <p id="submission-status" role="status"></p>
+          <noscript><p>Увімкніть JavaScript у браузері, щоб завершити тест.</p></noscript>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
