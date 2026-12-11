@@ -1,5 +1,5 @@
 // Після розгортання вставте HTTPS-адресу вебзастосунку Apps Script із закінченням /exec.
-const submissionUrl = "";
+const submissionUrl = "https://script.google.com/macros/s/AKfycbyC_pyq3kXDgaUXxCUo6Vqs65SDy2vsSNEroxPPfWqI2VAidIBNoSoDLQUi0-iPoZU/exec";
 
 const form = document.querySelector("#quiz");
 const button = document.querySelector("#submit");
